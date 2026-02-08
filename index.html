@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Valentine for Nani 💖</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    
+    body {
+      height: 100vh;
+      background: #ffccd5; /* soft pink */
+      font-family: Arial, Helvetica, sans-serif;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      bottom: -60px;
+      font-size: 2rem;
+      pointer-events: none;
+      animation: float 10s linear infinite;
+      opacity: 0.9;
+    }
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(-130vh) rotate(720deg); }
+    }
+
+    /* Main card - centered */
+    .card {
+      background: white;
+      padding: 50px 60px;
+      border-radius: 28px;
+      box-shadow: 0 15px 45px rgba(0,0,0,0.18);
+      text-align: center;
+      max-width: 90%;
+      width: 380px;
+      z-index: 10;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      font-size: 2.3rem;
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      padding: 16px 55px;
+      margin: 15px 10px;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.35rem;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    #yes {
+      background: #ff4d6d;
+      color: white;
+    }
+    #yes:hover { transform: scale(1.08); }
+
+    #no {
+      background: #999;
+      color: white;
+      position: absolute;
+      transition: all 0.45s ease;
+    }
+
+    /* Popup */
+    .popup {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      visibility: hidden;
+      z-index: 100;
+    }
+
+    .popup-box {
+      background: white;
+      padding: 45px 50px;
+      border-radius: 24px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+      text-align: center;
+      position: relative;
+      min-width: 320px;
+      max-width: 90%;
+    }
+
+    .popup h2 {
+      color: #ff4d6d;
+      font-size: 2.1rem;
+      margin-bottom: 35px;
+    }
+
+    .confirm-btn {
+      padding: 14px 45px;
+      margin: 12px;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    #confirmYes {
+      background: #ff4d6d;
+      color: white;
+    }
+    #confirmYes:hover { transform: scale(1.07); }
+
+    #confirmNo {
+      background: #aaa;
+      color: white;
+      position: absolute;
+      transition: all 0.4s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating hearts -->
+  <script>
+    function spawnHeart() {
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.textContent = '💖❤️💕'[Math.floor(Math.random()*3)];
+      h.style.left = Math.random()*100 + 'vw';
+      h.style.animationDuration = (8 + Math.random()*7) + 's';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 16000);
+    }
+    setInterval(spawnHeart, 2200);
+  </script>
+
+  <!-- Main Card (centered) -->
+  <div class="card">
+    <h1>Will you be my Valentine? 💖</h1>
+    <button id="yes" class="btn">YES 💘</button>
+    <button id="no" class="btn">NO 😜</button>
+  </div>
+
+  <!-- Are you sure? Popup -->
+  <div class="popup" id="popup">
+    <div class="popup-box" id="popupBox">
+      <h2>Are you sure? 🥺💕</h2>
+      <button id="confirmYes" class="confirm-btn">Yes, 100% sure! 💖</button>
+      <button id="confirmNo" class="confirm-btn">Wait... 😳</button>
+    </div>
+  </div>
+
+  <script>
+    // Show popup when YES clicked
+    document.getElementById('yes').onclick = () => {
+      document.getElementById('popup').style.visibility = 'visible';
+    };
+
+    // Go to final page
+    document.getElementById('confirmYes').onclick = () => {
+      document.body.innerHTML = `
+      <div style="height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(135deg,#ff9a9e,#ff758c);color:white;text-align:center;">
+        <h1 style="font-size:6.5rem;margin:0;">YAAAY!!! 💞💖</h1>
+        <h2 style="margin:25px 0;font-size:2.4rem;">Nani you said YES! 😘</h2>
+        
+        <h3 style="margin-top:30px;font-size:1.6rem;">Happy Valentine's Day my love!</h3>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Queen_of_hearts.svg" style="max-width:300px;border-radius:20px;margin-top:40px;"/>
+      </div>`;
+    };
+
+    // Make Wait button run away
+    const waitBtn = document.getElementById('confirmNo');
+    function runAway() {
+      const box = document.getElementById('popupBox');
+      if (!box) return;
+      const maxX = box.clientWidth - waitBtn.offsetWidth - 50;
+      const maxY = box.clientHeight - waitBtn.offsetHeight - 50;
+      waitBtn.style.left = (20 + Math.random() * maxX) + 'px';
+      waitBtn.style.top  = (20 + Math.random() * maxY) + 'px';
+    }
+    waitBtn.onmouseover = runAway;
+    waitBtn.ontouchstart = (e) => { e.preventDefault(); runAway(); };
+    waitBtn.onclick = (e) => { e.preventDefault(); runAway(); };
+
+    // Main NO button runs away too
+    document.getElementById('no').onmouseover = function() {
+      this.style.left = Math.random()*80 + 'vw';
+      this.style.top  = Math.random()*80 + 'vh';
+    };
+  </script>
+
+</body>
+</html>
